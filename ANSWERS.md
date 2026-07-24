@@ -302,10 +302,3 @@ curl http://localhost:3000/api/equipment/faulty     # (after auth) returns fault
 
 ---
 
-## Interview follow-up (oral) — quick notes
-
-- **10k concurrent users:** stateless API + load balancer + autoscaling; DB read replicas + pooling; Redis cache + CDN; pagination/indexing/materialized views; async queues; rate limiting.
-- **RBAC across tiers:** role + geographic scope (level + ref id) per user; enforce via middleware/policy + row-level security; carry scope in the session/JWT.
-- **Security & NDPA:** TLS in transit, AES-256 at rest; hashed passwords; least privilege; immutable audit log; PII minimisation, lawful basis/consent, data-subject rights, retention limits, named DPO, breach-response.
-- **External integration:** API-first adapters + scheduled ETL on last-modified watermarks; idempotent upserts to a common model; validation + reconciliation; retries + dead-letter queue.
-- **Version control & release:** Git branching; CI/CD with unit/integration/e2e tests; DB migrations; staging; blue-green/canary with rollback + feature flags; API docs + runbooks.

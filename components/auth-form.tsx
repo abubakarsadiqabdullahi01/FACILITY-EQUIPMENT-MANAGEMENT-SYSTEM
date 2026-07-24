@@ -20,16 +20,28 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
     setError('')
 
     try {
-      if (mode === 'sign-in') {
-        await authClient.signIn.email({ email, password })
-      } else {
-        await authClient.signUp.email({ email, password, name })
+      // Better Auth returns { data, error } and does NOT throw on a failed
+      // sign-in/up — so we must inspect `error` and only redirect on success.
+      const result =
+        mode === 'sign-in'
+          ? await authClient.signIn.email({ email, password })
+          : await authClient.signUp.email({ email, password, name })
+
+      if (result?.error) {
+        setError(
+          result.error.message ||
+            (mode === 'sign-in'
+              ? 'Invalid email or password.'
+              : 'Could not create your account. Try a different email.')
+        )
+        setLoading(false)
+        return
       }
+
       router.push('/')
       router.refresh()
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Authentication failed')
-    } finally {
+      setError(err instanceof Error ? err.message : 'Authentication failed. Please try again.')
       setLoading(false)
     }
   }

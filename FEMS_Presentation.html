@@ -1,0 +1,541 @@
+<style>
+  :root {
+    --ground: #f5f8f7;
+    --panel: #ffffff;
+    --ink: #12211d;
+    --ink-soft: #4a5b56;
+    --line: #dde6e3;
+    --teal: #0e6e5c;
+    --teal-deep: #0a5546;
+    --teal-tint: #e4f0ec;
+    --clay: #b5622f;
+    --good: #2e9e6b;
+    --warn: #d9a441;
+    --bad: #cf4655;
+    --shadow: 0 18px 40px -24px rgba(10, 40, 34, .45);
+    --serif: "Charter", "Bitstream Charter", "Sitka Text", Cambria, "Georgia", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", "Consolas", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0c1512; --panel: #12201c; --ink: #eaf2ef; --ink-soft: #9db4ad;
+      --line: #24352f; --teal: #4bbfa4; --teal-deep: #7ad3ba; --teal-tint: #152e27;
+      --shadow: 0 18px 44px -22px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0c1512; --panel: #12201c; --ink: #eaf2ef; --ink-soft: #9db4ad;
+    --line: #24352f; --teal: #4bbfa4; --teal-deep: #7ad3ba; --teal-tint: #152e27;
+    --shadow: 0 18px 44px -22px rgba(0,0,0,.7);
+  }
+  :root[data-theme="light"] {
+    --ground: #f5f8f7; --panel: #ffffff; --ink: #12211d; --ink-soft: #4a5b56;
+    --line: #dde6e3; --teal: #0e6e5c; --teal-deep: #0a5546; --teal-tint: #e4f0ec;
+    --shadow: 0 18px 40px -24px rgba(10,40,34,.45);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--ground); color: var(--ink);
+    font-family: var(--sans); line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .deck { position: fixed; inset: 0; overflow: hidden; }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: clamp(28px, 6vw, 90px);
+    opacity: 0; visibility: hidden;
+    transform: translateY(14px);
+    transition: opacity .5s ease, transform .5s ease, visibility .5s;
+    overflow-y: auto;
+  }
+  .slide.active { opacity: 1; visibility: visible; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .slide { transition: opacity .2s ease; transform: none; }
+  }
+
+  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; }
+
+  .eyebrow {
+    font-family: var(--mono); font-size: clamp(11px, 1.1vw, 13px);
+    letter-spacing: .18em; text-transform: uppercase; color: var(--teal);
+    display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+  }
+  .eyebrow::before {
+    content: ""; width: 26px; height: 2px; background: var(--teal); display: inline-block;
+  }
+
+  h1 { font-family: var(--serif); font-weight: 600; line-height: 1.04;
+       font-size: clamp(34px, 6.4vw, 74px); margin: 0; letter-spacing: -.015em; text-wrap: balance; }
+  h2 { font-family: var(--serif); font-weight: 600; line-height: 1.08;
+       font-size: clamp(26px, 4vw, 46px); margin: 0 0 18px; letter-spacing: -.01em; text-wrap: balance; }
+  h3 { font-family: var(--sans); font-weight: 700; font-size: clamp(15px,1.5vw,18px); margin: 0 0 6px; }
+  p { margin: 0 0 12px; color: var(--ink-soft); font-size: clamp(15px, 1.55vw, 19px); max-width: 68ch; }
+  .lead { color: var(--ink); font-size: clamp(17px,1.9vw,23px); }
+  strong { color: var(--ink); font-weight: 650; }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  li { padding-left: 24px; position: relative; color: var(--ink-soft); font-size: clamp(14px,1.5vw,18px); }
+  li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 7px; height: 7px;
+    background: var(--teal); border-radius: 2px; transform: rotate(45deg); }
+
+  .grid { display: grid; gap: 18px; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 820px) { .g2, .g3 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: clamp(16px, 2vw, 24px); box-shadow: var(--shadow);
+  }
+  .card h3 { color: var(--ink); }
+  .card p { margin: 0; font-size: clamp(13px,1.4vw,16px); }
+
+  .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 8px; }
+  @media (max-width: 820px){ .kpis { grid-template-columns: repeat(2,1fr);} }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .kpi .n { font-family: var(--serif); font-size: clamp(26px,3.4vw,40px); font-weight: 600; color: var(--teal-deep); line-height: 1; }
+  .kpi .l { font-size: 12px; color: var(--ink-soft); margin-top: 8px; letter-spacing: .02em; }
+
+  .pill { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono);
+    font-size: 12.5px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--ink); }
+  .pill.good { color: var(--good); border-color: color-mix(in srgb, var(--good) 40%, var(--line)); }
+  .pill.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+  .pill.bad  { color: var(--bad);  border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .pillrow { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  code, pre { font-family: var(--mono); }
+  pre { background: var(--ink); color: #dbeee8; border-radius: 12px; padding: 16px 18px; margin: 0;
+        overflow-x: auto; font-size: clamp(11.5px, 1.15vw, 14px); line-height: 1.6; border: 1px solid #0000; }
+  :root[data-theme="light"] pre, :root:not([data-theme]) pre { background: #0c1a16; }
+  pre .k { color: #6fd0b6; } pre .s { color: #e6b980; } pre .c { color: #6d857d; } pre .p { color: #9fb3ac; }
+
+  .flow { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
+  .flow .node { flex: 1 1 0; min-width: 120px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px; text-align: center; box-shadow: var(--shadow); }
+  .flow .node .t { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
+  .flow .node .d { font-weight: 650; margin-top: 6px; font-size: clamp(13px,1.4vw,16px); }
+  .flow .arr { align-self: center; color: var(--teal); font-size: 20px; }
+
+  .layers { display: grid; gap: 10px; }
+  .layer { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center;
+    background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--teal);
+    border-radius: 12px; padding: 14px 18px; box-shadow: var(--shadow); }
+  .layer .tag { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--teal-deep); font-weight: 700; }
+  .layer .desc { color: var(--ink-soft); font-size: clamp(13px,1.4vw,16px); }
+  @media (max-width:640px){ .layer { grid-template-columns: 1fr; gap: 4px; } }
+
+  .hier { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--mono);
+    font-size: clamp(13px,1.5vw,17px); }
+  .hier span { background: var(--teal-tint); color: var(--teal-deep); border: 1px solid color-mix(in srgb, var(--teal) 25%, var(--line));
+    padding: 7px 14px; border-radius: 8px; font-weight: 600; }
+  .hier b { color: var(--teal); }
+
+  /* cover */
+  .cover { justify-content: center; }
+  .cover .badge { display:inline-flex; gap:10px; align-items:center; font-family:var(--mono); font-size:13px;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); margin-bottom: 26px; }
+  .cover .badge b { color: var(--teal); }
+  .urlpill { display:inline-flex; align-items:center; gap:10px; margin-top: 30px; padding: 12px 20px;
+    background: var(--teal); color: #fff; border-radius: 999px; font-family: var(--mono); font-size: clamp(13px,1.5vw,17px);
+    text-decoration: none; box-shadow: var(--shadow); font-weight: 600; }
+  :root[data-theme="dark"] .urlpill { color: #06120f; }
+  .meta { display:flex; flex-wrap:wrap; gap: 8px 28px; margin-top: 34px; color: var(--ink-soft); font-size: 15px; }
+  .meta b { color: var(--ink); font-weight: 650; }
+
+  table.q { width: 100%; border-collapse: collapse; font-size: clamp(13px,1.4vw,16px); }
+  table.q th, table.q td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  table.q th { font-family: var(--mono); font-size: 11px; letter-spacing:.08em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  table.q td:first-child { font-weight: 650; color: var(--ink); white-space: nowrap; }
+
+  /* chrome */
+  .brand { position: fixed; top: 22px; left: 26px; z-index: 20; display:flex; align-items:center; gap:10px;
+    font-family: var(--mono); font-size: 13px; letter-spacing:.12em; color: var(--ink-soft); }
+  .brand .mk { width: 26px; height: 26px; border-radius: 7px; background: var(--teal); color:#fff;
+    display:grid; place-items:center; font-family: var(--serif); font-weight: 700; font-size: 15px; }
+  :root[data-theme="dark"] .brand .mk { color:#06120f; }
+
+  .hud { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; display:flex; align-items:center;
+    justify-content: space-between; gap: 16px; padding: 14px 26px; }
+  .dots { display:flex; gap: 7px; flex-wrap: wrap; }
+  .dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+    background: var(--line); transition: all .25s; }
+  .dots button.on { background: var(--teal); transform: scale(1.35); }
+  .counter { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .navbtns { display:flex; gap: 8px; }
+  .navbtns button, .themebtn { border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    width: 38px; height: 34px; border-radius: 9px; cursor: pointer; font-size: 16px; display:grid; place-items:center; }
+  .navbtns button:hover, .themebtn:hover { border-color: var(--teal); color: var(--teal); }
+  .navbtns button:disabled { opacity: .35; cursor: default; }
+  .themebtn { position: fixed; top: 20px; right: 26px; z-index: 20; }
+  .progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--teal); z-index: 30;
+    transition: width .4s ease; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .hint { position: fixed; bottom: 60px; right: 26px; font-family: var(--mono); font-size: 11px; color: var(--ink-soft); z-index: 19; }
+
+  @media print {
+    .brand, .hud, .themebtn, .progress, .hint { display: none; }
+    .deck { position: static; overflow: visible; }
+    .slide { position: static; opacity: 1; visibility: visible; transform: none;
+      min-height: 100vh; page-break-after: always; }
+  }
+</style>
+
+<div class="progress" id="progress"></div>
+<div class="brand"><span class="mk">A</span> AHNi · BAYCentral</div>
+<button class="themebtn" id="themebtn" aria-label="Toggle theme">◐</button>
+
+<div class="deck" id="deck">
+
+  <!-- 1 COVER -->
+  <section class="slide cover active">
+    <div class="wrap">
+      <div class="badge">Practical Technical Assessment · <b>Health Informatics &amp; Database</b></div>
+      <h1>Facility Equipment<br>Management System</h1>
+      <p class="lead" style="margin-top:20px">A BAYCentral module to register laboratory equipment across facilities, track faults, automate 24-hour alerts, and surface state, cluster &amp; facility dashboards.</p>
+      <a class="urlpill" href="https://facility-equipment-management-syste.vercel.app/" target="_blank" rel="noopener">▶ Live demo — facility-equipment-management-syste.vercel.app</a>
+      <div class="meta">
+        <div><b>Candidate:</b> Abubakar Sadiq Abdullahi</div>
+        <div><b>Position:</b> ATO / TO – Health Informatics &amp; Database</div>
+        <div><b>Date:</b> 24 July 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 SNAPSHOT -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="eyebrow">Snapshot</div>
+      <h2>Built, deployed, and demonstrable</h2>
+      <p>A full-stack module — not a mock-up. Normalized database, working REST API, responsive UI, and a live deployment reachable on the internet and localhost.</p>
+      <div class="kpis">
+        <div class="kpi"><div class="n">10</div><div class="l">Normalized tables, real FKs</div></div>
+        <div class="kpi"><div class="n">4</div><div class="l">ACE-1 states modelled</div></div>
+        <div class="kpi"><div class="n">24h</div><div class="l">Faulty-alert engine</div></div>
+        <div class="kpi"><div class="n">Live</div><div class="l">Vercel + Neon Postgres</div></div>
+      </div>
+      <div class="pillrow" style="margin-top:24px">
+        <span class="pill">Next.js 16</span>
+        <span class="pill">PostgreSQL · Neon</span>
+        <span class="pill">Drizzle ORM</span>
+        <span class="pill">Better Auth</span>
+        <span class="pill good"><span class="dot"></span>Q1–Q9 delivered</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Q1 -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="eyebrow">Question 1 · System Design</div>
+      <h2>A three-tier, scope-aware architecture</h2>
+      <div class="layers" style="margin-bottom:18px">
+        <div class="layer"><div class="tag">Presentation</div><div class="desc">Responsive Next.js/React SPA — role-scoped dashboards &amp; forms, desktop + mobile, light/dark.</div></div>
+        <div class="layer"><div class="tag">Application</div><div class="desc">REST API + server actions, authentication, RBAC, and a scheduled <strong>fault-duration alert engine</strong>.</div></div>
+        <div class="layer"><div class="tag">Data</div><div class="desc">PostgreSQL via Drizzle; cacheable aggregates; background queue for alerts.</div></div>
+      </div>
+      <div class="grid g2">
+        <div class="card"><h3>Roles (by geography)</h3><p>National Admin · State Coordinator · Cluster/M&amp;E · Facility Focal Person · Biomedical Technician · Read-only Viewer.</p></div>
+        <div class="card"><h3>Workflow</h3><p>Register → fault reported (timestamped) → alert after 24h → repair logged → status resolved → dashboards refresh.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Q2 -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="eyebrow">Question 2 · Database Design</div>
+      <h2>Normalized to 3NF — location stored once</h2>
+      <div class="hier" style="margin-bottom:20px">
+        <span>State</span><b>→</b><span>Cluster</span><b>→</b><span>LGA</span><b>→</b><span>Facility</span><b>→</b><span>Equipment</span>
+      </div>
+      <div class="grid g2">
+        <div class="card"><h3>Keys &amp; integrity</h3><ul>
+          <li>Primary key on every table</li>
+          <li>Foreign keys express all relationships</li>
+          <li><code>UNIQUE</code> on serial_no &amp; email</li>
+        </ul></div>
+        <div class="card"><h3>Constraints</h3><ul>
+          <li><code>CHECK</code> status ∈ functional / faulty / under_repair / decommissioned</li>
+          <li><code>NUMERIC(12,2)</code> for cost</li>
+          <li>No redundant location → no update anomalies</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Q3 -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="eyebrow">Question 3 · Backend</div>
+      <h2><code>GET /api/equipment/faulty</code></h2>
+      <p>Faulty equipment only, sorted by days-faulty descending — live and verified against the brief.</p>
+      <pre><span class="c">// live response — matches the required shape exactly</span>
+[
+  {
+    <span class="s">"Equipment"</span>: <span class="s">"Centrifuge"</span>,
+    <span class="s">"Facility"</span>: <span class="s">"General Hospital Gashua"</span>,
+    <span class="s">"LGA"</span>: <span class="s">"Bade"</span>,
+    <span class="s">"State"</span>: <span class="s">"Yobe"</span>,
+    <span class="s">"DaysFaulty"</span>: <span class="k">21</span>,
+    <span class="s">"RepairStatus"</span>: <span class="s">"Awaiting Parts"</span>
+  }
+]</pre>
+      <div class="pillrow" style="margin-top:18px">
+        <span class="pill good"><span class="dot"></span>Filtered: faulty only</span>
+        <span class="pill good"><span class="dot"></span>Sorted by days faulty</span>
+        <span class="pill good"><span class="dot"></span>All 6 fields</span>
+        <span class="pill good"><span class="dot"></span>try/catch · 500 handling</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Q4 -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="eyebrow">Question 4 · SQL</div>
+      <h2>Filtering, aggregation, HAVING, date maths</h2>
+      <pre><span class="c">-- C. Facilities with more than three faulty equipment</span>
+<span class="k">SELECT</span> f.name, <span class="k">COUNT</span>(*) <span class="k">AS</span> faulty_count
+<span class="k">FROM</span> equipment e
+<span class="k">JOIN</span> facility f <span class="k">ON</span> e.facility_id = f.facility_id
+<span class="k">WHERE</span> e.status = <span class="s">'faulty'</span>
+<span class="k">GROUP BY</span> f.facility_id, f.name
+<span class="k">HAVING</span> <span class="k">COUNT</span>(*) > <span class="k">3</span>;
+
+<span class="c">-- D. Average repair turnaround by state</span>
+<span class="k">SELECT</span> s.name, <span class="k">AVG</span>(r.repair_completed_date - r.fault_reported_date) <span class="k">AS</span> avg_days
+<span class="k">FROM</span> repair_history r
+<span class="k">JOIN</span> equipment e <span class="k">ON</span> r.equipment_id = e.equipment_id
+<span class="k">JOIN</span> facility f <span class="k">ON</span> e.facility_id = f.facility_id
+<span class="k">JOIN</span> lga l <span class="k">ON</span> f.lga_id = l.lga_id
+<span class="k">JOIN</span> state s <span class="k">ON</span> l.state_id = s.state_id
+<span class="k">WHERE</span> r.repair_completed_date <span class="k">IS NOT NULL</span>
+<span class="k">GROUP BY</span> s.name;</pre>
+      <p style="margin-top:14px; font-size:14px">Queries A (filtered select) &amp; B (count by state) follow the same join path — full set in <code>ANSWERS.md</code>.</p>
+    </div>
+  </section>
+
+  <!-- 7 Q5 -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="eyebrow">Question 5 · Dashboard</div>
+      <h2>Every visual answers a management question</h2>
+      <div class="grid g3">
+        <div class="card"><h3>KPIs</h3><p>Total assets · % functional · # faulty · <strong>faulty &gt; 24 hrs</strong> · avg turnaround.</p></div>
+        <div class="card"><h3>Map</h3><p>Fault-density choropleth by state/LGA; facility pins coloured by status.</p></div>
+        <div class="card"><h3>Charts</h3><p>Bar (faulty by type), trend line (faults over time), donut (status mix).</p></div>
+        <div class="card"><h3>Tables</h3><p>Faulty list sortable by days-faulty; open alerts queue.</p></div>
+        <div class="card"><h3>Filters</h3><p>State · cluster · LGA · facility · type · status · date range.</p></div>
+        <div class="card"><h3>Drill-down</h3><p>State → cluster → LGA → facility → asset for root-cause navigation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 Q6 -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="eyebrow">Question 6 · Frontend / UI</div>
+      <h2>Equipment registration, built for the field</h2>
+      <div class="grid g2">
+        <div class="card"><h3>Live now</h3><ul>
+          <li>Search &amp; colour-coded status badges</li>
+          <li>Add / edit / delete with confirm dialogs</li>
+          <li>Responsive: table → cards, sidebar → drawer</li>
+          <li>Loading skeletons, light/dark themes</li>
+        </ul></div>
+        <div class="card"><h3>Designed</h3><ul>
+          <li>Bulk CSV upload with validation preview</li>
+          <li>Repair-history timeline on asset detail</li>
+          <li>Type / status / facility filter row</li>
+          <li>Inline field validation</li>
+        </ul></div>
+      </div>
+      <p style="margin-top:16px"><strong>UX gains:</strong> condition is scannable at a glance; confirm dialogs and validation prevent bad data; clear empty/loading states reduce confusion.</p>
+    </div>
+  </section>
+
+  <!-- 9 Q7 -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="eyebrow">Question 7 · Debugging</div>
+      <h2>“Repaired equipment still shows as faulty”</h2>
+      <div class="flow" style="margin-bottom:18px">
+        <div class="node"><div class="t">Step 1</div><div class="d">Reproduce</div></div><div class="arr">→</div>
+        <div class="node"><div class="t">Step 2</div><div class="d">Check data</div></div><div class="arr">→</div>
+        <div class="node"><div class="t">Step 3</div><div class="d">Read path</div></div><div class="arr">→</div>
+        <div class="node"><div class="t">Step 4</div><div class="d">Write path</div></div><div class="arr">→</div>
+        <div class="node"><div class="t">Step 5</div><div class="d">Fix &amp; prevent</div></div>
+      </div>
+      <p><strong>Most likely root cause:</strong> completing a repair logs a history row but never sets <code>equipment.status</code> back to <em>functional</em> (or the dashboard reads a stale cache).</p>
+      <p><strong>Fix &amp; prevent:</strong> update status in one transaction (or a DB trigger), close the open alert, refresh the cache, and add a regression test.</p>
+    </div>
+  </section>
+
+  <!-- 10 Q8 -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="eyebrow">Question 8 · Health Informatics</div>
+      <h2>One near-real-time dashboard from many systems</h2>
+      <div class="flow" style="margin-bottom:16px">
+        <div class="node"><div class="t">Sources</div><div class="d">LAMISPlus · DHIS2 · NDR · SORMAS · LIS</div></div><div class="arr">→</div>
+        <div class="node"><div class="t">Ingest</div><div class="d">Adapters → staging</div></div><div class="arr">→</div>
+        <div class="node"><div class="t">ETL</div><div class="d">Clean · map · upsert</div></div><div class="arr">→</div>
+        <div class="node"><div class="t">Warehouse</div><div class="d">Indicator mart</div></div><div class="arr">→</div>
+        <div class="node"><div class="t">Serve</div><div class="d">BI dashboard</div></div>
+      </div>
+      <div class="grid g3">
+        <div class="card"><h3>Sync</h3><p>Incremental watermarks / CDC; idempotent upserts; 15-min micro-batches.</p></div>
+        <div class="card"><h3>Validation &amp; dedup</h3><p>Schema/range checks; natural-key dedup (facility + period + indicator).</p></div>
+        <div class="card"><h3>Reliability</h3><p>Per-record error table, dead-letter queue, retries, audit trail.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 Q9 -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="eyebrow">Question 9 · Deployment</div>
+      <h2>Running &amp; reachable — localhost and cloud</h2>
+      <div class="grid g2">
+        <div class="card"><h3>Steps</h3><ul>
+          <li><code>pnpm install</code> → configure <code>.env</code></li>
+          <li>Drizzle migrations + <code>pnpm seed:demo</code></li>
+          <li><code>pnpm build</code> → serve on <code>:3000</code></li>
+          <li>Verify <code>/api/equipment/faulty</code></li>
+        </ul></div>
+        <div class="card"><h3>Cloud</h3><ul>
+          <li>GitHub → <strong>Vercel</strong> (auto-deploy on push)</li>
+          <li><strong>Neon</strong> PostgreSQL (pooled)</li>
+          <li>Env vars set in project settings</li>
+          <li>Secrets kept out of git (<code>.env</code> ignored)</li>
+        </ul></div>
+      </div>
+      <p style="margin-top:14px"><strong>Troubleshooting shown:</strong> port conflicts, a Secure-cookie-on-localhost fix, missing session columns, and non-interactive migrations.</p>
+    </div>
+  </section>
+
+  <!-- 12 Q10 -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="eyebrow">Question 10 · Innovation (Bonus)</div>
+      <h2>Three modules that extend the program</h2>
+      <div class="grid g3">
+        <div class="card"><h3>Predictive Maintenance</h3><p>Failure-risk scoring &amp; scheduling from repair + usage data → higher uptime.</p></div>
+        <div class="card"><h3>Cold Chain Monitoring</h3><p>IoT temperature logs, stock &amp; expiry alerts → less wastage, protected vaccines.</p></div>
+        <div class="card"><h3>Specimen Referral &amp; TAT</h3><p>Referral tracking &amp; turnaround timers from LIS → faster diagnosis.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 DEMO -->
+  <section class="slide">
+    <div class="wrap">
+      <div class="eyebrow">Live Demo</div>
+      <h2>Explore it yourself — no sign-up needed</h2>
+      <a class="urlpill" href="https://facility-equipment-management-syste.vercel.app/" target="_blank" rel="noopener">▶ facility-equipment-management-syste.vercel.app</a>
+      <div class="grid g2" style="margin-top:26px">
+        <div class="card"><h3>One-click guest access</h3><p>On the sign-in page, click <strong>“Explore as Guest (Demo)”</strong> — or use the credentials below.</p>
+          <p style="margin-top:10px; font-family:var(--mono); font-size:14px; color:var(--ink)">demo@fems.app<br>DemoFems#2026</p></div>
+        <div class="card"><h3>What to look at</h3><ul>
+          <li>Dashboard KPIs incl. <strong>Faulty &gt; 24 hrs</strong></li>
+          <li>Equipment register (search, status, CRUD)</li>
+          <li>API: <code>/api/equipment/faulty</code></li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 CLOSE -->
+  <section class="slide cover">
+    <div class="wrap">
+      <div class="eyebrow">Thank you</div>
+      <h1>Ready for review.</h1>
+      <p class="lead" style="margin-top:18px">Full written answers (Q1–Q10), the source code, and database migrations are in the repository.</p>
+      <div class="meta" style="margin-top:30px">
+        <div><b>Live app:</b> facility-equipment-management-syste.vercel.app</div>
+        <div><b>Repo:</b> github.com/abubakarsadiqabdullahi01/FACILITY-EQUIPMENT-MANAGEMENT-SYSTEM</div>
+      </div>
+      <div class="meta">
+        <div><b>Abubakar Sadiq Abdullahi</b></div>
+        <div>ababdullahi@ahnigeria.org.ng</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="hint">← → or Space to navigate · P to print</div>
+<div class="hud">
+  <div class="dots" id="dots"></div>
+  <div style="display:flex; align-items:center; gap:14px">
+    <span class="counter" id="counter">01 / 14</span>
+    <div class="navbtns">
+      <button id="prev" aria-label="Previous slide">‹</button>
+      <button id="next" aria-label="Next slide">›</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    var total = slides.length, i = 0;
+    var dotsWrap = document.getElementById('dots');
+    var counter = document.getElementById('counter');
+    var progress = document.getElementById('progress');
+    var prev = document.getElementById('prev'), next = document.getElementById('next');
+
+    slides.forEach(function (_, idx) {
+      var b = document.createElement('button');
+      b.setAttribute('aria-label', 'Go to slide ' + (idx + 1));
+      b.addEventListener('click', function () { go(idx); });
+      dotsWrap.appendChild(b);
+    });
+    var dots = Array.prototype.slice.call(dotsWrap.children);
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+
+    function go(n) {
+      i = Math.max(0, Math.min(total - 1, n));
+      slides.forEach(function (s, idx) { s.classList.toggle('active', idx === i); });
+      dots.forEach(function (d, idx) { d.classList.toggle('on', idx === i); });
+      counter.textContent = pad(i + 1) + ' / ' + pad(total);
+      progress.style.width = ((i + 1) / total * 100) + '%';
+      prev.disabled = i === 0; next.disabled = i === total - 1;
+      if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+      slides[i].scrollTop = 0;
+    }
+    prev.addEventListener('click', function () { go(i - 1); });
+    next.addEventListener('click', function () { go(i + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(i + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); }
+      else if (e.key === 'Home') { go(0); } else if (e.key === 'End') { go(total - 1); }
+      else if (e.key === 'p' || e.key === 'P') { window.print(); }
+    });
+    var sx = null;
+    document.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (sx === null) return; var dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); sx = null;
+    }, { passive: true });
+
+    // theme toggle
+    var tb = document.getElementById('themebtn');
+    var root = document.documentElement;
+    tb.addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme');
+      if (!cur) cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+    });
+
+    var start = parseInt((location.hash || '').replace('#', ''), 10);
+    go(isNaN(start) ? 0 : start - 1);
+  })();
+</script>
