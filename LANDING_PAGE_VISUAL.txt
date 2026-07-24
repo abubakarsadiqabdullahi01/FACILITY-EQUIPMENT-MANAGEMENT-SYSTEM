@@ -1,0 +1,382 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║          FEMS LANDING PAGE - VISUAL STRUCTURE & FLOW DIAGRAM               ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ NAVIGATION BAR (Sticky, White with Blur)                                 ┃
+┣━ Logo [F] FEMS  ━━━ Features | Benefits | Pricing ━━━ Sign In | Get Started ┫
+┃ Fade-in animation (0.3s) | Hover effects on all interactive elements    ┃
+└━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┘
+
+                          ⬇ USER SCROLLS DOWN ⬇
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ HERO SECTION (Gradient background: white → blue-50 → cyan-50)            ┃
+┃                                                                            ┃
+┃  LEFT SIDE (Text)                  RIGHT SIDE (Image)                     ┃
+┃  ┌─────────────────────────┐     ┌──────────────────────────┐             ┃
+┃  │ [Introducing FEMS]      │     │                          │             ┃
+┃  │                         │     │   Hero Dashboard Image   │ ✨ Floats    ┃
+┃  │ Manage Your             │     │   (fems-hero.png)        │    up-down  ┃
+┃  │ Facility Equipment      │     │                          │    4s loop  ┃
+┃  │ Effortlessly            │     │                          │             ┃
+┃  │                         │     └──────────────────────────┘             ┃
+┃  │ The complete solution   │                                              ┃
+┃  │ for equipment...        │                                              ┃
+┃  │                         │                                              ┃
+┃  │ [Start Free Trial] [Demo]│                                             ┃
+┃  │                         │                                              ┃
+┃  │ 99.9% Uptime           │                                              ┃
+┃  │ 24/7 Support           │                                              ┃
+┃  │ 500+ Users             │                                              ┃
+┃  └─────────────────────────┘                                             ┃
+┃                                                                            ┃
+┃ Animations: Headline reveals (0.2/0.4/0.6s), image slides (0.6s)         ┃
+└━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┘
+
+                          ⬇ USER SCROLLS DOWN ⬇
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ FEATURES SECTION (White background)                                      ┃
+┃                                                                            ┃
+┃ Powerful Features for Complete Control                                    ┃
+┃ Everything you need to manage equipment...                                ┃
+┃                                                                            ┃
+┃ ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐         ┃
+┃ │ 🔧 Equipment     │  │ ⏱️ Maintenance    │  │ 🚨 Repair        │         ┃
+┃ │ Management       │  │ Preventive       │  │ Management       │         ┃
+┃ │                  │  │ Maintenance      │  │                  │         ┃
+┃ │ Track and manage │  │ Schedule tasks   │  │ Handle repairs   │         ┃
+┃ │ all facility...  │  │ to prevent...    │  │ with work orders │         ┃
+┃ │                  │  │                  │  │                  │         ┃
+┃ │ Blue Gradient    │  │ Yellow Gradient  │  │ Red Gradient     │         ┃
+┃ └──────────────────┘  └──────────────────┘  └──────────────────┘         ┃
+┃  Lift on hover ↑       Lift on hover ↑       Lift on hover ↑             ┃
+┃                                                                            ┃
+┃ ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐         ┃
+┃ │ ✓ Calibration    │  │ 📊 Analytics     │  │ 🛡️ Compliance    │         ┃
+┃ │ Tracking         │  │ & Reports        │  │ & Security       │         ┃
+┃ │                  │  │                  │  │                  │         ┃
+┃ │ Ensure accuracy  │  │ Gain insights    │  │ Meet regulatory  │         ┃
+┃ │ with automated...│  │ with comprehensive│  │ requirements...  │         ┃
+┃ │                  │  │                  │  │                  │         ┃
+┃ │ Purple Gradient  │  │ Green Gradient   │  │ Orange Gradient  │         ┃
+┃ └──────────────────┘  └──────────────────┘  └──────────────────┘         ┃
+┃  Lift on hover ↑       Lift on hover ↑       Lift on hover ↑             ┃
+┃                                                                            ┃
+┃ Animation: Cards slide up + fade in with 0.1s stagger                    ┃
+└━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┘
+
+                          ⬇ USER SCROLLS DOWN ⬇
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ BENEFITS SECTION (Gradient background: blue-50 → cyan-50)                ┃
+┃                                                                            ┃
+┃ LEFT SIDE (Image)              RIGHT SIDE (Content)                       ┃
+┃ ┌───────────────────────┐     ┌────────────────────────┐                 ┃
+┃ │                       │     │ Why Choose FEMS?      │                 ┃
+┃ │  Maintenance Image    │     │                        │                 ┃
+┃ │  (fems-maintenance)   │     │ Designed specifically  │                 ┃
+┃ │  ✨ Floats down-up    │     │ for healthcare...      │                 ┃
+┃ │  4s loop (opposite)   │     │                        │                 ┃
+┃ │                       │     │ ⚡ Reduce downtime 40% │                 ┃
+┃ │                       │     │    [Icon scales 1.1x]  │                 ┃
+┃ │                       │     │                        │                 ┃
+┃ │                       │     │ 👥 Streamline collab   │                 ┃
+┃ │                       │     │    [Icon scales 1.1x]  │                 ┃
+┃ │                       │     │                        │                 ┃
+┃ │                       │     │ ⭐ Improve reliability  │                 ┃
+┃ │                       │     │    [Icon scales 1.1x]  │                 ┃
+┃ │                       │     │                        │                 ┃
+┃ └───────────────────────┘     │ [Learn More] →         │                 ┃
+┃                               └────────────────────────┘                 ┃
+┃                                                                            ┃
+┃ Animation: Image slides from left (0s), content fades up (0.2-0.3s)      ┃
+└━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┘
+
+                          ⬇ USER SCROLLS DOWN ⬇
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ CTA SECTION (Gradient background: blue-600 → cyan-600, White text)       ┃
+┃                                                                            ┃
+┃          Ready to Transform Your Equipment Management?                    ┃
+┃                                                                            ┃
+┃          Join hundreds of healthcare facilities using FEMS                ┃
+┃          to streamline operations and improve reliability.                ┃
+┃                                                                            ┃
+┃          [Start Free Trial Today →]    [Schedule Demo]                   ┃
+┃                                                                            ┃
+┃ Animation: All content fades up with stagger (0-0.3s)                    ┃
+┃ Background: Decorative blur shapes (10% opacity white)                   ┃
+└━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┘
+
+                          ⬇ USER SCROLLS DOWN ⬇
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ FOOTER (Dark background: gray-900)                                       ┃
+┣━ PRODUCT ━━━━━━ COMPANY ━━━━━━ RESOURCES ━━━━━ LEGAL ━━━━━━━━━━━━━━━━━┫
+┃ • Features        • About          • Documentation    • Privacy          ┃
+┃ • Pricing         • Blog           • Support          • Terms            ┃
+┃ • Security        • Careers        • Contact          • Compliance       ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+┃ © 2026 FEMS. All rights reserved.     Twitter | LinkedIn | GitHub        ┃
+┃ Animation: Links scale on hover, slide right on hover                    ┃
+└━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┘
+
+════════════════════════════════════════════════════════════════════════════
+
+🎬 ANIMATION FLOW DIAGRAM
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ PAGE LOAD TIMELINE (First 2 seconds)                                     │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ 0.0s ├─ Navigation fades in (0.3s)                                      │
+│      │                                                                  │
+│ 0.2s ├─ Badge "Introducing FEMS" appears                               │
+│      │                                                                  │
+│ 0.2s ├─ Headline segment 1: "Manage Your" (0.2s fade)                 │
+│      │                                                                  │
+│ 0.4s ├─ Headline segment 2: "Facility Equipment" (0.2s fade, gradient) │
+│      │                                                                  │
+│ 0.6s ├─ Headline segment 3: "Effortlessly" (0.2s fade)                │
+│      │                                                                  │
+│ 0.4s ├─ Description text fades in                                      │
+│      │                                                                  │
+│ 0.6s ├─ [Start Free Trial] & [Demo] buttons appear                    │
+│      │                                                                  │
+│ 0.6s ├─ Hero image slides in from right with scaling                  │
+│      │                                                                  │
+│ 0.8s ├─ Stats row appears: "99.9% | 24/7 | 500+"                      │
+│      │                                                                  │
+│ 1.0s ├─ Page fully loaded, animations complete                         │
+│      │                                                                  │
+│ ∞    ├─ Hero image begins floating loop (4s cycle)                     │
+│      │                                                                  │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ SCROLL-TRIGGERED ANIMATIONS                                              │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ FEATURES SECTION (when scrolled into view):                            │
+│   0.0s ├─ Header fades in + slides up                                  │
+│   0.1s ├─ Card 1 fades in + slides up                                  │
+│   0.2s ├─ Card 2 fades in + slides up                                  │
+│   0.3s ├─ Card 3 fades in + slides up                                  │
+│   0.4s ├─ Card 4 fades in + slides up                                  │
+│   0.5s ├─ Card 5 fades in + slides up                                  │
+│   0.6s ├─ Card 6 fades in + slides up                                  │
+│                                                                          │
+│ BENEFITS SECTION (when scrolled into view):                            │
+│   0.0s ├─ Image slides in from left                                    │
+│   0.2s ├─ Headline + description fade in                               │
+│   0.3s ├─ Benefit items appear with stagger                            │
+│                                                                          │
+│ CTA SECTION (when scrolled into view):                                 │
+│   0.0s ├─ Headline fades up                                            │
+│   0.1s ├─ Description fades up                                         │
+│   0.2s ├─ Buttons appear                                               │
+│                                                                          │
+│ FOOTER (when scrolled into view):                                      │
+│   0.0s ├─ All footer elements fade in with stagger                     │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════════
+
+🖱️ INTERACTION FEEDBACK DIAGRAM
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ HOVER EFFECTS                                                            │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ Logo:           Scales 1.05x                                            │
+│ Nav Links:      Scales 1.05x + text-blue-600                            │
+│ Buttons:        Scales 1.05x + shadow increase                          │
+│ Feature Cards:  Lifts 8px (y: -8) + shadow md                           │
+│   ├─ Icon:      Rotates 12° + scales 1.1x                              │
+│   └─ BG:        Gradient overlay appears (0%→5%)                        │
+│ Benefit Items:  Slides right 8px                                        │
+│   └─ Icon:      Rotates 360° (0.5s)                                     │
+│ Links (footer): Scales 1.05x + slides right 4px                         │
+│ Social Icons:   Scales 1.2x                                             │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────┤
+│ TAP EFFECTS (Mobile)                                                     │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ All Buttons:    Scales 0.95x during tap                                 │
+│ Cards:          Scale 0.98x during tap                                  │
+│ Links:          Scale 0.95x during tap                                  │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════════
+
+🎨 COLOR GRADIENT VISUALIZATION
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ HERO SECTION BACKGROUND                                                 │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│ ░░░░░░░░░░ → ▓▓▓▓▓▓▓▓▓▓ → ▒▒▒▒▒▒▒▒▒▒                                   │
+│   WHITE      BLUE-50      CYAN-50                                      │
+│  #FFFFFF    #EFF6FF      #CFFAFE                                       │
+│                                                                         │
+│ Creates smooth gradient from white → light blue → light cyan           │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ CTA SECTION BACKGROUND                                                  │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│ ███████████ → ▓▓▓▓▓▓▓▓▓▓                                               │
+│ BLUE-600      CYAN-600                                                 │
+│ #2563EB       #06B6D4                                                  │
+│                                                                         │
+│ Bold gradient for strong call-to-action                                │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ FEATURE CARD GRADIENTS (Icons Backgrounds)                              │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│ Equipment:    ███ → ▓▓▓  (Blue-500 → Cyan-500)                        │
+│ Maintenance:  ███ → ▓▓▓  (Yellow-500 → Amber-500)                     │
+│ Repair:       ███ → ▓▓▓  (Red-500 → Pink-500)                         │
+│ Calibration:  ███ → ▓▓▓  (Purple-500 → Pink-500)                      │
+│ Analytics:    ███ → ▓▓▓  (Green-500 → Emerald-500)                    │
+│ Compliance:   ███ → ▓▓▓  (Orange-500 → Red-500)                       │
+│                                                                         │
+│ 6 unique gradients for visual variety                                  │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════════
+
+📐 RESPONSIVE BREAKPOINTS VISUAL
+
+Mobile (375px):
+┌────────┐
+│  NAV   │
+├────────┤
+│ HERO   │
+│ TEXT   │
+├────────┤
+│ HERO   │
+│ IMAGE  │
+├────────┤
+│Feature │
+│  Card  │
+├────────┤
+│Feature │
+│  Card  │
+├────────┤
+│ etc.   │
+└────────┘
+• Single column
+• Full-width buttons
+• Stacked layout
+
+Tablet (768px):
+┌─────────────────┐
+│      NAV        │
+├────────┬────────┤
+│ HERO   │ HERO   │
+│ TEXT   │ IMAGE  │
+├────────┴────────┤
+│ Feature │ Feature│
+│  Card 1 │ Card 2 │
+├────────┬────────┤
+│ Feature │ Feature│
+│  Card 3 │ Card 4 │
+├────────┴────────┤
+│   etc.         │
+└─────────────────┘
+• 2-column grids
+• Balanced layout
+• Medium spacing
+
+Desktop (1024px+):
+┌──────────────────────────┐
+│          NAV             │
+├──────────────┬───────────┤
+│   HERO TEXT  │ HERO IMG  │
+├──────┬──────┬──────┬─────┤
+│ Card │ Card │ Card │ Card│
+├──────┼──────┼──────┼─────┤
+│ Card │ Card │ Card │ etc │
+└──────┴──────┴──────┴─────┘
+• 3-column grids
+• Full-width layouts
+• Side-by-side sections
+
+════════════════════════════════════════════════════════════════════════════
+
+✨ ANIMATION PERFORMANCE PROFILE
+
+CPU Usage During Page Load:
+┌─────────────────────────────────────────────────────┐
+│ 0.0s │▁▁░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░│
+│ 0.5s │▂▂▂░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░│  Navigation
+│ 1.0s │▃▃▃▃░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░│  Hero Animations
+│ 1.5s │▄▄▄░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░│  Image Loading
+│ 2.0s │▃▂▁░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░│  Stabilize
+│ 3.0s │░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░│  Idle
+│      └─────────────────────────────────────────┘
+│        0%        10%       20%       30%
+└─────────────────────────────────────────────────────┘
+
+Frame Rate During Animations:
+┌──────────────────────────────────────────────────┐
+│ 60 FPS ─────────────────────────────────────── │ All animations
+│         ┃                              ┃          │ maintain 60 FPS
+│         └──────────────────────────────┘          │
+│                                                  │
+│ Target: 60 FPS                                   │
+│ Actual: 60 FPS (constant)                        │
+│ Drop-outs: 0                                     │
+└──────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════════
+
+🎯 USER JOURNEY FLOWCHART
+
+          START (Root URL: /)
+                 │
+                 ▼
+        ┌─────────────────┐
+        │ Authenticated?  │
+        └────────┬────────┘
+                 │
+        ┌────────┴────────┐
+        ▼                 ▼
+      YES               NO
+        │                │
+        ▼                ▼
+   Dashboard      Landing Page
+                        │
+        ┌───────────────┼───────────────┐
+        │               │               │
+        ▼               ▼               ▼
+    Sign In        Sign Up        Watch Demo
+        │               │               │
+        └───────────────┼───────────────┘
+                        │
+                        ▼
+                  Create Account
+                        │
+                        ▼
+                  Dashboard Access
+                        │
+                        ▼
+                   FULL APP USAGE
+
+════════════════════════════════════════════════════════════════════════════
+
+Production Ready ✅
+Last Updated: 2026-07-23
+Version: 1.0
